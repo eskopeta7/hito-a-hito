@@ -9,7 +9,8 @@ Uso:
 Qué hace:
   1. Lee el GPX y calcula distancia, desniveles, altitudes, tipo de ruta y
      duración estimada (método MIDE).
-  2. Guarda en assets/rutas/<slug>/ el GPX original (para descarga) y un
+  2. Guarda en assets/rutas/<slug>/ un GPX limpio para descargar (sin horas
+     ni pulso) y un
      track.json simplificado para el mapa y el perfil.
   3. Redimensiona las fotos (1600 px y miniatura de 600 px), les quita los
      metadatos EXIF y apunta dónde se hizo cada una si traen GPS.
@@ -160,6 +161,18 @@ def track_simplificado(puntos, dist, ele_s, paso=15.0):
     return out
 
 
+def escribir_gpx_limpio(puntos, nombre, destino):
+    """GPX para descargar: solo posición y altitud (sin horas, pulso ni datos del reloj)."""
+    from xml.sax.saxutils import escape
+
+    filas = "\n".join(f'      <trkpt lat="{p[0]:.6f}" lon="{p[1]:.6f}"><ele>{p[2]:.1f}</ele></trkpt>' for p in puntos)
+    destino.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<gpx version="1.1" creator="Hito a hito" xmlns="http://www.topografix.com/GPX/1/1">\n'
+        f"  <trk>\n    <name>{escape(nombre)}</name>\n    <trkseg>\n{filas}\n    </trkseg>\n  </trk>\n</gpx>\n"
+    )
+
+
 # ------------------------------------------------------------------------- fotos
 def gps_exif(img):
     try:
@@ -302,7 +315,7 @@ def main():
     a = analizar(puntos)
     carpeta = RAIZ / "assets" / "rutas" / args.slug
     carpeta.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(args.gpx, carpeta / "track.gpx")
+    escribir_gpx_limpio(puntos, args.titulo or args.slug, carpeta / "track.gpx")
     (carpeta / "track.json").write_text(json.dumps(track_simplificado(puntos, a["dist"], a["ele_s"]), separators=(",", ":")))
 
     fotos = None
@@ -312,6 +325,7 @@ def main():
         fotos = procesar_fotos(args.fotos, carpeta / "fotos")
 
     md = RAIZ / "_rutas" / f"{args.slug}.md"
+    md.parent.mkdir(exist_ok=True)
     if md.exists() and not args.forzar:
         md.write_text(actualizar_front_matter(md.read_text(), a, fotos))
         print(f"Actualizado {md.relative_to(RAIZ)}")

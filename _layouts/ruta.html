@@ -5,7 +5,7 @@ layout: default
 {% assign base = '/assets/rutas/' | append: carpeta | append: '/' | relative_url %}
 {% assign dif = page.dificultad | downcase | replace: 'á', 'a' | replace: 'í', 'i' %}
 <article class="ruta">
-  <header class="ruta-cabecera"{% if page.portada and page.portada != '' %} style="--foto: url('{{ base }}fotos/{{ page.portada }}')"{% endif %}>
+  <header class="ruta-cabecera{% unless page.portada and page.portada != '' %} sin-foto{% endunless %}"{% if page.portada and page.portada != '' %} style="--foto: url('{{ base }}fotos/{{ page.portada }}')"{% endif %}>
     <div class="ruta-cabecera-texto">
       <p class="ruta-num">Ruta {% include numero.html ruta=page %} · {{ page.municipio }}{% if page.zona and page.zona != '' %} · {{ page.zona }}{% endif %}</p>
       <h1>{{ page.titulo }}</h1>

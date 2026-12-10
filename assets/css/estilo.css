@@ -60,7 +60,7 @@ img { max-width: 100%; height: auto; display: block; }
 .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
 .tarjeta { display: flex; flex-direction: column; background: #fffdf7; border: 1px solid var(--raya); color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
 .tarjeta:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(38, 35, 30, .12); }
-.tarjeta-foto { position: relative; aspect-ratio: 3 / 2; background: var(--papel-2); overflow: hidden; }
+.tarjeta-foto { position: relative; aspect-ratio: 3 / 2; background: var(--papel-2) url("../img/curvas.svg") center / cover; overflow: hidden; }
 .tarjeta-foto img { width: 100%; height: 100%; object-fit: cover; }
 .tarjeta-num { position: absolute; left: 0; top: 0; background: var(--pino); color: var(--papel); font: 700 1.25rem var(--serif); padding: .35rem .7rem; }
 .tarjeta-foto .dificultad { position: absolute; right: .6rem; bottom: .6rem; }
@@ -80,6 +80,8 @@ img { max-width: 100%; height: auto; display: block; }
 /* ---------- página de ruta ---------- */
 .ruta-cabecera { position: relative; min-height: 380px; display: flex; align-items: flex-end; padding: 2.5rem max(1.25rem, calc((100% - var(--ancho)) / 2)); color: #fff; background: var(--pino) var(--foto, none) center / cover; }
 .ruta-cabecera::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 24, 20, .82), rgba(20, 24, 20, .1) 70%); }
+.ruta-cabecera.sin-foto { min-height: 300px; background: var(--pino) url("../img/curvas.svg") center / cover; }
+.ruta-cabecera.sin-foto::before { background: linear-gradient(to top, rgba(30, 50, 40, .9), rgba(46, 74, 59, .55)); }
 .ruta-cabecera-texto { position: relative; max-width: 760px; }
 .ruta-num { margin: 0 0 .5rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .85rem; }
 .ruta-num::before { content: ""; display: inline-block; width: 26px; height: 10px; margin-right: .5rem; vertical-align: 1px; background: linear-gradient(#fff 50%, var(--rojo) 50%); }

@@ -17,7 +17,7 @@ Norte de Madrid. Todo el texto de la web va en castellano.
    en que se hizo la ruta.
 2. Procesar los archivos:
    `python3 scripts/nueva_ruta.py --gpx <gpx> --fotos <carpeta> --slug <slug> --titulo "<título>" --municipio "<municipio>"`.
-   Esto crea `_rutas/<slug>.md` y `assets/rutas/<slug>/` (GPX, track.json y fotos
+   Esto crea `_rutas/<slug>.md` y `assets/rutas/<slug>/` (GPX limpio sin horas ni pulso, track.json y fotos
    redimensionadas y sin EXIF). Los campos calculados no se tocan a mano.
 3. Rellenar el front matter: zona, resumen (1–2 frases), dificultad
    (Fácil | Moderada | Difícil), tipo (revisar el que propone el script), salida,
@@ -28,8 +28,7 @@ Norte de Madrid. Todo el texto de la web va en castellano.
    No inventar nada: lo que no esté en las notas o en el track se pregunta.
 5. Comprobar en local: `jekyll build` y revisar la página (ficha, mapa, perfil, fotos).
 6. Enseñar el resultado al autor ANTES de publicar. Tras su visto bueno: commit y push.
-7. Si aún existe `_rutas/2026-12-07-ruta-de-ejemplo.md`, borrarla junto con
-   `assets/rutas/2026-12-07-ruta-de-ejemplo/` al publicar la primera ruta real.
+7. Si una ruta no tiene fotos, se publica igual (cabecera con curvas de nivel) y se añaden después con `--fotos`.
 
 ## Estilo de los textos
 - Tono de guía de montaña: práctico, en segunda persona, frases cortas.
