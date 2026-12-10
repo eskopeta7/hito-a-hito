@@ -1,0 +1,88 @@
+---
+layout: default
+---
+{% assign carpeta = page.path | split: '/' | last | replace: '.md', '' %}
+{% assign base = '/assets/rutas/' | append: carpeta | append: '/' | relative_url %}
+{% assign dif = page.dificultad | downcase | replace: 'á', 'a' | replace: 'í', 'i' %}
+<article class="ruta">
+  <header class="ruta-cabecera"{% if page.portada and page.portada != '' %} style="--foto: url('{{ base }}fotos/{{ page.portada }}')"{% endif %}>
+    <div class="ruta-cabecera-texto">
+      <p class="ruta-num">Ruta {% include numero.html ruta=page %} · {{ page.municipio }}{% if page.zona and page.zona != '' %} · {{ page.zona }}{% endif %}</p>
+      <h1>{{ page.titulo }}</h1>
+      {% if page.resumen and page.resumen != '' %}<p class="ruta-resumen">{{ page.resumen }}</p>{% endif %}
+      <p class="ruta-fecha">Recorrida el {% include fecha.html fecha=page.date %}</p>
+    </div>
+  </header>
+
+  {% if page.ejemplo %}<p class="aviso">Esta es una <strong>ruta de ejemplo</strong> con datos y fotos inventados para enseñar el diseño. Se borrará al publicar la primera ruta real.</p>{% endif %}
+
+  <section class="ficha" aria-label="Ficha técnica">
+    <h2 class="ficha-titulo">Ficha técnica</h2>
+    <dl class="ficha-cifras">
+      <div><dt>Distancia</dt><dd>{{ page.distancia_km | replace: ".", "," }}<small> km</small></dd></div>
+      <div><dt>Desnivel +</dt><dd>{{ page.desnivel_positivo }}<small> m</small></dd></div>
+      <div><dt>Desnivel −</dt><dd>{{ page.desnivel_negativo }}<small> m</small></dd></div>
+      <div><dt>Duración est.</dt><dd>{{ page.duracion }}</dd></div>
+      <div><dt>Altitud máx.</dt><dd>{{ page.altitud_max }}<small> m</small></dd></div>
+      <div><dt>Altitud mín.</dt><dd>{{ page.altitud_min }}<small> m</small></dd></div>
+    </dl>
+    <dl class="ficha-detalles">
+      <div><dt>Dificultad</dt><dd><span class="dificultad dif-{{ dif }}">{{ page.dificultad }}</span></dd></div>
+      <div><dt>Tipo</dt><dd>{{ page.tipo }}</dd></div>
+      <div><dt>Municipio</dt><dd>{{ page.municipio }}</dd></div>
+      {% if page.salida and page.salida != '' %}<div><dt>Salida</dt><dd>{{ page.salida }}</dd></div>{% endif %}
+      {% if page.senalizacion and page.senalizacion != '' %}<div><dt>Señalización</dt><dd>{{ page.senalizacion }}</dd></div>{% endif %}
+      {% if page.agua and page.agua != '' %}<div><dt>Agua</dt><dd>{{ page.agua }}</dd></div>{% endif %}
+      {% if page.epoca and page.epoca != '' %}<div><dt>Mejor época</dt><dd>{{ page.epoca }}</dd></div>{% endif %}
+      {% if page.perros and page.perros != '' %}<div><dt>Perros</dt><dd>{{ page.perros }}</dd></div>{% endif %}
+    </dl>
+    <div class="ficha-acciones">
+      <a class="boton" href="{{ base }}track.gpx" download="{{ carpeta }}.gpx">Descargar track GPX</a>
+      <a class="boton boton-claro" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ page.inicio[0] }},{{ page.inicio[1] }}" target="_blank" rel="noopener">Cómo llegar a la salida</a>
+    </div>
+    <p class="ficha-nota">Duración calculada con el método MIDE, sin contar paradas.</p>
+  </section>
+
+  <section class="mapa-bloque" aria-label="Mapa y perfil">
+    <div id="mapa-ruta" class="mapa"></div>
+    <div class="perfil-caja">
+      <p class="perfil-titulo">Perfil de elevación <span id="perfil-lectura"></span></p>
+      <div id="perfil"></div>
+    </div>
+  </section>
+
+  <div class="ruta-texto">
+    {{ content }}
+  </div>
+
+  {% if page.fotos.size > 0 %}
+  <section class="galeria" aria-label="Fotos">
+    <h2>Fotos</h2>
+    <div class="galeria-rejilla">
+      {% for f in page.fotos %}
+      <figure>
+        <a href="{{ base }}fotos/{{ f.archivo }}" data-indice="{{ forloop.index0 }}"><img src="{{ base }}fotos/mini/{{ f.archivo }}" alt="{{ f.pie | escape }}" width="{{ f.ancho }}" height="{{ f.alto }}" loading="lazy"></a>
+        {% if f.pie and f.pie != '' %}<figcaption>{{ f.pie }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% assign todas = site.rutas | sort: 'date' %}
+  <nav class="ruta-nav">
+    {% for r in todas %}{% if r.url == page.url %}
+      {% if forloop.first == false %}{% assign i = forloop.index0 | minus: 1 %}<a class="ant" href="{{ todas[i].url | relative_url }}"><small>Ruta anterior</small>{{ todas[i].titulo }}</a>{% else %}<span></span>{% endif %}
+      {% if forloop.last == false %}{% assign i = forloop.index0 | plus: 1 %}<a class="sig" href="{{ todas[i].url | relative_url }}"><small>Ruta siguiente</small>{{ todas[i].titulo }}</a>{% endif %}
+    {% endif %}{% endfor %}
+  </nav>
+</article>
+
+<dialog id="visor" class="visor">
+  <button class="visor-cerrar" aria-label="Cerrar">×</button>
+  <button class="visor-ant" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="visor-sig" aria-label="Siguiente">›</button>
+</dialog>
+
+<script type="application/json" id="datos-ruta">{"base": {{ base | jsonify }}, "fotos": {{ page.fotos | jsonify }}, "inicio": {{ page.inicio | jsonify }}, "limites": {{ page.limites | jsonify }}}</script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% assign carpeta = page.path | split: '/' | last | replace: '.md', '' %}
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.titulo %}{{ page.titulo }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{% if page.resumen and page.resumen != '' %}{{ page.resumen }}{% else %}{{ site.descripcion }}{% endif %}">
+  <meta property="og:title" content="{% if page.titulo %}{{ page.titulo }} · {% endif %}{{ site.title }}">
+  <meta property="og:description" content="{% if page.resumen and page.resumen != '' %}{{ page.resumen }}{% else %}{{ site.descripcion }}{% endif %}">
+  {% if page.portada and page.portada != '' %}<meta property="og:image" content="{{ '/assets/rutas/' | append: carpeta | append: '/fotos/' | append: page.portada | relative_url }}">{% endif %}
+  <link rel="icon" href="{{ '/assets/img/hito.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/estilo.css' | relative_url }}">
+</head>
+<body class="{{ page.layout }}">
+  <header class="cabecera">
+    <a class="marca" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/img/hito.svg' | relative_url }}" alt="" width="34" height="34">
+      <span><strong>{{ site.title }}</strong><small>Rutas por la Sierra Norte de Madrid</small></span>
+    </a>
+    <nav><a href="{{ '/' | relative_url }}#rutas">Rutas</a><a href="{{ '/' | relative_url }}#mapa">Mapa</a><a href="{{ '/acerca/' | relative_url }}">Acerca de</a></nav>
+  </header>
+
+  <main>{{ content }}</main>
+
+  <footer class="pie">
+    <p><strong>{{ site.title }}</strong> · Rutas recorridas y documentadas a pie. Los datos de cada ruta salen de su track GPS y son orientativos: consulta la previsión y conoce tus límites antes de salir.</p>
+    <p class="pie-mapas">Cartografía: © Instituto Geográfico Nacional de España · © colaboradores de OpenStreetMap · OpenTopoMap (CC-BY-SA).</p>
+  </footer>
+  <script src="{{ '/assets/vendor/leaflet/leaflet.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/mapas.js' | relative_url }}"></script>
+  {% if page.layout == 'ruta' %}<script src="{{ '/assets/js/ruta.js' | relative_url }}"></script>{% endif %}
+  {% if page.portada_web %}<script src="{{ '/assets/js/portada.js' | relative_url }}"></script>{% endif %}
+</body>
+</html>

@@ -1,0 +1,1 @@
+{% assign _todas = site.rutas | sort: 'date' %}{% for _r in _todas %}{% if _r.url == include.ruta.url %}{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}{% endif %}{% endfor %}

@@ -1,0 +1,20 @@
+title: Hito a hito
+descripcion: Rutas a pie por la Sierra Norte de Madrid. Una nueva cada semana.
+lang: es
+baseurl: "/hito-a-hito"   # nombre del repositorio en GitHub
+url: ""
+
+collections:
+  rutas:
+    output: true
+    permalink: /rutas/:slug/
+
+defaults:
+  - scope: { path: "", type: rutas }
+    values: { layout: ruta }
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude: [scripts, README.md, CLAUDE.md, Gemfile, Gemfile.lock, vendor]

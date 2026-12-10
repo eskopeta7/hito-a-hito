@@ -1,0 +1,35 @@
+---
+layout: default
+portada_web: true
+---
+{% assign rutas = site.rutas | sort: 'date' | reverse %}
+{% assign km = 0 %}{% assign dmas = 0 %}
+{% for r in rutas %}{% assign km = km | plus: r.distancia_km %}{% assign dmas = dmas | plus: r.desnivel_positivo %}{% endfor %}
+<section class="portada">
+  <div class="portada-texto">
+    <p class="antetitulo">Sierra Norte de Madrid · guía de rutas a pie</p>
+    <h1>Hito a hito</h1>
+    <p class="entradilla">Rutas de media montaña por el Valle del Lozoya, la Sierra del Rincón, Guadarrama norte y Somosierra. Recorridas a pie y documentadas con su track, sus fotos y una ficha para que puedas salir a hacerlas. Una nueva cada semana.</p>
+    <ul class="contador">
+      <li><b>{{ rutas.size }}</b> {% if rutas.size == 1 %}ruta{% else %}rutas{% endif %}</li>
+      <li><b>{{ km | round }}</b> km andados</li>
+      <li><b>{{ dmas }}</b> m de subida</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mapa" class="bloque">
+  <h2 class="seccion-titulo">Mapa de rutas</h2>
+  <div id="mapa-portada" class="mapa mapa-grande"></div>
+</section>
+
+<section id="rutas" class="bloque">
+  <h2 class="seccion-titulo">Todas las rutas <small>de la más reciente a la más antigua</small></h2>
+  <div class="tarjetas">
+    {% for r in rutas %}{% include tarjeta.html ruta=r %}{% endfor %}
+  </div>
+</section>
+
+<script type="application/json" id="datos-portada">[
+{% for r in rutas %}{% assign c = r.path | split: '/' | last | replace: '.md', '' %}{"titulo": {{ r.titulo | jsonify }}, "url": {{ r.url | relative_url | jsonify }}, "track": {{ '/assets/rutas/' | append: c | append: '/track.json' | relative_url | jsonify }}, "numero": {% capture n %}{% include numero.html ruta=r %}{% endcapture %}{{ n | strip | jsonify }}, "inicio": {{ r.inicio | jsonify }}, "distancia": {{ r.distancia_km | jsonify }}, "desnivel": {{ r.desnivel_positivo | jsonify }}, "dificultad": {{ r.dificultad | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]</script>

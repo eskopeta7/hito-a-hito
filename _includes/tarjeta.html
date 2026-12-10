@@ -1,0 +1,19 @@
+{% assign r = include.ruta %}{% assign c = r.path | split: '/' | last | replace: '.md', '' %}
+<a class="tarjeta" href="{{ r.url | relative_url }}">
+  <div class="tarjeta-foto">
+    {% if r.portada and r.portada != '' %}<img src="{{ '/assets/rutas/' | append: c | append: '/fotos/mini/' | append: r.portada | relative_url }}" alt="" loading="lazy">{% endif %}
+    <span class="tarjeta-num">{% include numero.html ruta=r %}</span>
+    <span class="dificultad dif-{{ r.dificultad | downcase | replace: 'á', 'a' | replace: 'í', 'i' }}">{{ r.dificultad }}</span>
+  </div>
+  <div class="tarjeta-texto">
+    <p class="tarjeta-lugar">{{ r.municipio }}{% if r.zona and r.zona != '' %} · {{ r.zona }}{% endif %}</p>
+    <h3>{{ r.titulo }}</h3>
+    {% if r.resumen and r.resumen != '' %}<p class="tarjeta-resumen">{{ r.resumen }}</p>{% endif %}
+    <ul class="tarjeta-datos">
+      <li><b>{{ r.distancia_km | replace: ".", "," }}</b> km</li>
+      <li><b>+{{ r.desnivel_positivo }}</b> m</li>
+      <li><b>{{ r.duracion }}</b></li>
+      <li>{{ r.tipo }}</li>
+    </ul>
+  </div>
+</a>
