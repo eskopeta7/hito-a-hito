@@ -8,9 +8,9 @@ tipo: "Circular"
 salida: "Gargantilla del Lozoya (pueblo)"
 epoca: "Primavera y otoño. En verano, a primera hora"
 agua: ""
-senalizacion: ""
+senalizacion: "Panel al inicio de la senda en Navarredonda e hitos de piedra en algunos tramos"
 perros: ""
-portada: ""
+portada: 04.jpg
 # ---- calculado por scripts/nueva_ruta.py (no editar a mano) ----
 distancia_km: 11.0
 desnivel_positivo: 463
@@ -22,14 +22,46 @@ duracion_min: 220
 inicio: [40.96706, -3.71436]
 limites: [[40.96174, -3.74079], [40.98546, -3.71287]]
 # ----------------------------------------------------------------
-fotos: []
+fotos:
+  - archivo: 01.jpg
+    pie: "Dehesa con el valle al fondo"  # original: 14959.jpg
+    ancho: 1600
+    alto: 1200
+  - archivo: 02.jpg
+    pie: "Panel de la Ruta del Paisaje Dehesa-Umbría, al empezar la senda en Navarredonda"  # original: 14960.jpg
+    ancho: 1200
+    alto: 1600
+  - archivo: 03.jpg
+    pie: "Hitos de piedra sobre las rocas del camino"  # original: 14961.jpg
+    ancho: 1600
+    alto: 1200
+  - archivo: 04.jpg
+    pie: "Banco mirador sobre el valle, con el pueblo a los pies"  # original: 14965.jpg
+    ancho: 1600
+    alto: 1200
+  - archivo: 05.jpg
+    pie: "Bosque de melojos (rebollos) en la subida"  # original: 14970.jpg
+    ancho: 1600
+    alto: 1200
+  - archivo: 06.jpg
+    pie: "Praderas altas, con la sierra de Guadarrama al fondo"  # original: 14971.jpg
+    ancho: 1600
+    alto: 1200
+  - archivo: 07.jpg
+    pie: "Vértice geodésico en la cima del Cerro de la Cruz"  # original: 14972.jpg
+    ancho: 1600
+    alto: 1200
+  - archivo: 08.jpg
+    pie: "Vistas al valle del Lozoya y su embalse desde arriba"  # original: 14974.jpg
+    ancho: 1600
+    alto: 1200
 ---
 
-Subida al Cerro de la Cruz, el cerro que domina Gargantilla del Lozoya por el oeste. La ruta da la vuelta completa al cerro: sale del pueblo hacia el norte, sube por la senda que arranca en Navarredonda, una subida larga y tendida, y baja de vuelta a Gargantilla por la ladera de enfrente, mucho más directa. En la cima hay un vértice geodésico.
+Subida al Cerro de la Cruz, el cerro que domina Gargantilla del Lozoya por el oeste. La ruta da la vuelta completa al cerro: sale del pueblo hacia el norte, sube por la senda que arranca en Navarredonda, una subida larga y tendida, y baja de vuelta a Gargantilla por la ladera de enfrente, mucho más directa. En la cima hay un vértice geodésico, junto a una cerca de alambre de los pastos.
 
 1. **Aproximación a Navarredonda (km 0 – 3,3).** Desde el pueblo, rumbo norte con poco desnivel. Se pasa de los 1.120 m de la salida a unos 1.240 m hacia el km 2,3, y luego se pierde algo de altura hasta el punto más bajo de este tramo, a unos 1.200 m en el km 3,1. **Ojo:** para no ir por la carretera, el track cruza algún prado privado (lee las notas).
-2. **Subida por la senda de Navarredonda (km 3,3 – 7,2).** Es el tramo fuerte, aunque se hace bien. Se ganan unos 310 m en 4 km con un respiro casi llano entre los km 4,6 y 5,1, a unos 1.350 m. Después la senda sigue el cordal hacia el sur, ganando altura poco a poco.
-3. **Cima del Cerro de la Cruz (km 7,2).** Unos 1.510 m, el punto más alto de la ruta. Buen sitio para parar.
+2. **Subida por la senda de Navarredonda (km 3,3 – 7,2).** La senda arranca junto al panel de la *Ruta del Paisaje Dehesa-Umbría*, un sendero dedicado a un vecino de Navarredonda que sube por un monte de melojos con miradores sobre el Valle del Lozoya. Es el tramo fuerte, aunque se hace bien. Se ganan unos 310 m en 4 km con un respiro casi llano entre los km 4,6 y 5,1, a unos 1.350 m. Después la senda sigue el cordal hacia el sur, ganando altura poco a poco.
+3. **Cima del Cerro de la Cruz (km 7,2).** Unos 1.510 m, el punto más alto de la ruta. Arriba son praderas abiertas con la sierra de Guadarrama enfrente. Buen sitio para parar.
 4. **Bajada a Gargantilla (km 7,2 – 11).** Bajada directa hacia el este: unos 390 m en menos de 4 km. Lo más empinado está entre los km 7,6 y 9,4. Aquí se agradecen los bastones. El track termina en el mismo punto de salida.
 
 ## Cómo llegar

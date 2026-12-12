@@ -78,7 +78,7 @@ img { max-width: 100%; height: auto; display: block; }
 .dif-dificil { background: var(--rojo); }
 
 /* ---------- página de ruta ---------- */
-.ruta-cabecera { position: relative; min-height: 380px; display: flex; align-items: flex-end; padding: 2.5rem max(1.25rem, calc((100% - var(--ancho)) / 2)); color: #fff; background: var(--pino) var(--foto, none) center / cover; }
+.ruta-cabecera { position: relative; min-height: 380px; display: flex; align-items: flex-end; padding: 2.5rem max(1.25rem, calc((100% - var(--ancho)) / 2)); color: #fff; background: var(--pino) var(--foto, none) center 65% / cover; }
 .ruta-cabecera::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 24, 20, .82), rgba(20, 24, 20, .1) 70%); }
 .ruta-cabecera.sin-foto { min-height: 300px; background: var(--pino) url("../img/curvas.svg") center / cover; }
 .ruta-cabecera.sin-foto::before { background: linear-gradient(to top, rgba(30, 50, 40, .9), rgba(46, 74, 59, .55)); }
