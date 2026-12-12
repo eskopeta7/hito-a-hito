@@ -33,3 +33,5 @@ Norte de Madrid. Todo el texto de la web va en castellano.
 ## Estilo de los textos
 - Tono de guía de montaña: práctico, en segunda persona, frases cortas.
 - Seguridad sin dramatismo: hielo en invierno, calor en verano, ganado, cancelas.
+- Breve: los recuadros y destacados, dos o tres frases. Sin citar de dónde sale cada dato
+  («según el panel», «como indica el cartel»): se cuenta directamente.
