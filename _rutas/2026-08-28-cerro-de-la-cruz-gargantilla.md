@@ -62,7 +62,7 @@ Subida al Cerro de la Cruz, el cerro que domina Gargantilla del Lozoya por el oe
 1. **Aproximación a Navarredonda (km 0 – 3,3).** Desde el pueblo, rumbo norte con poco desnivel. Se pasa de los 1.120 m de la salida a unos 1.240 m hacia el km 2,3, y luego se pierde algo de altura hasta el punto más bajo de este tramo, a unos 1.200 m en el km 3,1. **Ojo:** para no ir por la carretera, el track cruza algún prado privado (lee las notas).
 2. **Subida por la senda de Navarredonda (km 3,3 – 7,2).** La senda arranca junto al panel de la *Ruta del Paisaje Dehesa-Umbría*, un sendero dedicado a un vecino de Navarredonda que sube por un monte de melojos con miradores sobre el Valle del Lozoya. Es el tramo fuerte, aunque se hace bien.
 
-   > **El Descanso de Manuel.** A mitad de la senda espera un banco de madera sobre una losa de piedra, asomado al valle: es el *Descanso de Manuel*. El panel de la ruta cuenta que el sendero es un homenaje a Manuel Fernández Martín (1950–2017), «vecino caminante de Navarredonda, que dejó sus huellas para que siguiéramos la senda». Desde el banco se ve el Valle Medio del Lozoya con el pueblo a los pies y, enfrente, los Montes Carpetanos cerrando el horizonte por el norte. Es la mejor parada de la subida: siéntate un rato.
+   > **El Descanso de Manuel.** Hacia la mitad de la senda hay un banco de madera asomado al valle, en recuerdo de Manuel Fernández Martín, vecino caminante de Navarredonda. Enfrente, los Montes Carpetanos. La mejor parada de la subida.
    >
    > ![El Descanso de Manuel, con los Montes Carpetanos al fondo]({{ '/assets/rutas/2026-08-28-cerro-de-la-cruz-gargantilla/fotos/04.jpg' | relative_url }})
 
