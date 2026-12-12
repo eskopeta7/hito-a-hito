@@ -126,6 +126,7 @@ img { max-width: 100%; height: auto; display: block; }
 .ruta-texto h2, .pagina-texto h2 { font-size: 1.45rem; margin-top: 2rem; padding-bottom: .25rem; border-bottom: 1px solid var(--raya); }
 .pagina-texto h1 { font-size: 2.4rem; color: var(--pino); margin-top: 1rem; }
 .ruta-texto blockquote { margin: 1.5rem 0; padding: .6rem 1rem; border-left: 4px solid var(--ocre); background: #fbf5e6; }
+.ruta-texto blockquote img { margin-top: .6rem; border: 1px solid var(--raya); }
 
 .galeria { max-width: var(--ancho); margin: 3rem auto 0; padding: 0 1.25rem; }
 .galeria h2 { font-size: 1.45rem; border-bottom: 2px solid var(--tinta); padding-bottom: .3rem; }
